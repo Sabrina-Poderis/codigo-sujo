@@ -22,8 +22,8 @@ Cada exemplo, cada "boa prática" ensinada aqui... é justamente o que você nã
 ## 📦 Instalação
 
 ```bash
-git clone https://github.com/Sabrina-Poderis/dirty-code.git
-cd dirty-code
+git clone https://github.com/Sabrina-Poderis/codigo-sujo.git
+cd codigo-sujo
 npm install
 npm run start
 ```
@@ -53,7 +53,7 @@ Você pode escrever um dos capítulos do nosso *Anti-Manual*, baseado nos tópic
 
 Cada capítulo já tem uma **issue aberta** com um guia de conteúdo, objetivos e checklist.
 
-👉 Vá até as [issues de capítulo](https://github.com/Sabrina-Poderis/dirty-code/issues) e escolha uma para trabalhar.
+👉 Vá até as [issues de capítulo](https://github.com/Sabrina-Poderis/codigo-sujo/issues) e escolha uma para trabalhar.
 
 Depois, abra um **Pull Request** com seu texto no formato indicado no `docs_template.md`.
 
@@ -63,7 +63,7 @@ A landing page do projeto é um show à parte — efeitos visuais, caos estétic
 
 Use o template `landing_page_template.md` para enviar seu PR.
 
-👉 Antes de começar, veja as [issues da landing](https://github.com/Sabrina-Poderis/dirty-code/issues?q=label%3Alanding-page).
+👉 Antes de começar, veja as [issues da landing](https://github.com/Sabrina-Poderis/codigo-sujo/issues?q=label%3Alanding-page).
 
 ### 📯 3. **Publicar um Post no Blog**
 
