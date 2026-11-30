@@ -3,52 +3,19 @@ import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import Layout from "@theme/Layout";
 
+import { agendaItems } from "../data/agenda";
 import { chapters } from "../data/chapters";
+import {
+  initialKanbanColumns,
+  type KanbanColumnId,
+} from "../data/kanban";
 import styles from "./index.module.css";
 
-type KanbanTask = {
-  id: string;
-  title: string;
-  estimate: string;
+const kanbanToneClass: Record<KanbanColumnId, string> = {
+  todo: styles.todoTone,
+  doing: styles.doingTone,
+  done: styles.doneTone,
 };
-
-type KanbanColumn = {
-  id: string;
-  title: string;
-  count: number;
-  tone: string;
-  tasks: KanbanTask[];
-};
-
-const initialKanbanColumns: KanbanColumn[] = [
-  {
-    id: "todo",
-    title: "TO DO",
-    count: 12,
-    tone: styles.todoTone,
-    tasks: [
-      { id: "legacy-refactor", title: "Refatorar o legado todo", estimate: "4h" },
-      { id: "intermittent-bug", title: "Resolver o bug “intermitente”", estimate: "1d" },
-    ],
-  },
-  {
-    id: "doing",
-    title: "DOING",
-    count: 4,
-    tone: styles.doingTone,
-    tasks: [
-      { id: "production-hotfix", title: "Ajuste rápido em produção", estimate: "4h" },
-      { id: "write-docs", title: "Documentar depois", estimate: "1d" },
-    ],
-  },
-  {
-    id: "done",
-    title: "DONE",
-    count: 1,
-    tone: styles.doneTone,
-    tasks: [{ id: "create-board", title: "Criar o board", estimate: "4h" }],
-  },
-];
 
 export default function Home(): ReactNode {
   const [showSearchError, setShowSearchError] = useState(false);
@@ -75,7 +42,7 @@ export default function Home(): ReactNode {
     );
   }, []);
 
-  const moveKanbanTask = (taskId: string, targetColumnId: string) => {
+  const moveKanbanTask = (taskId: string, targetColumnId: KanbanColumnId) => {
     const sourceColumn = kanbanColumns.find((column) =>
       column.tasks.some((task) => task.id === taskId),
     );
@@ -447,7 +414,7 @@ export default function Home(): ReactNode {
                     }}
                   >
                     <div
-                      className={`${styles.kanbanColumnHead} ${column.tone}`}
+                      className={`${styles.kanbanColumnHead} ${kanbanToneClass[column.id]}`}
                     >
                       <span>
                         <i /> {column.title}
@@ -497,7 +464,9 @@ export default function Home(): ReactNode {
                           }
                         }}
                       >
-                        <small className={column.tone}>URGENTE</small>
+                        <small className={kanbanToneClass[column.id]}>
+                          URGENTE
+                        </small>
                         <strong>{task.title}</strong>
                         <span className={styles.taskMeta}>
                           {task.estimate}　·　JS
@@ -547,59 +516,7 @@ export default function Home(): ReactNode {
               </div>
               <h3>Agenda do dia</h3>
               <ol className={styles.agendaList}>
-                {[
-                  {
-                    time: "09:00",
-                    title: "Daily do pré-daily",
-                    note: "O alinhamento antes do alinhamento",
-                  },
-                  {
-                    time: "10:00",
-                    title: "Revisar pendências",
-                    note: "O que ficou para ontem continua aqui",
-                  },
-                  {
-                    time: "11:00",
-                    title: "Alinhamento técnico",
-                    note: "Quatro pessoas, sete opiniões",
-                  },
-                  {
-                    time: "12:00",
-                    title: "Almoço",
-                    note: "Pausa para recarregar (sem garantias)",
-                    lunch: true,
-                  },
-                  {
-                    time: "13:00",
-                    title: "Comitê de sobrevivência",
-                    note: "Pauta: continuar sobrevivendo",
-                  },
-                  {
-                    time: "14:00",
-                    title: "Deploy preventivo",
-                    note: "Prevenir é melhor que explicar",
-                  },
-                  {
-                    time: "15:00",
-                    title: "Revisão de bugs",
-                    note: "O bug voltou com companhia",
-                  },
-                  {
-                    time: "16:00",
-                    title: "Correção urgente",
-                    note: "Urgente desde a semana passada",
-                  },
-                  {
-                    time: "17:00",
-                    title: "Atualizar status",
-                    note: "Tudo segue sob controle (não segue)",
-                  },
-                  {
-                    time: "18:00",
-                    title: "Encerrar expediente",
-                    note: "Só mais um último commit",
-                  },
-                ].map(({ time, title, note, lunch }) => (
+                {agendaItems.map(({ time, title, note, lunch }) => (
                   <li
                     className={lunch ? styles.lunchItem : undefined}
                     key={time}
@@ -607,7 +524,7 @@ export default function Home(): ReactNode {
                     <time>{time}</time>
                     <span>
                       <strong>{title}</strong>
-                      <small>{note}</small>
+                      <small className={styles.agendaNote}>{note}</small>
                     </span>
                   </li>
                 ))}

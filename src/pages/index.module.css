@@ -1084,10 +1084,11 @@
   line-height: 1.3;
 }
 
-.agendaList small {
-  color: #c2bac8;
-  font-size: 10px;
-  line-height: 1.35;
+.agendaNote {
+  color: #d8d1df;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .agendaList li:nth-child(4n + 2) > span {
