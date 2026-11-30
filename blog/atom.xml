@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://Sabrina-Poderis.github.io/dirty-code/blog</id>
+    <id>https://Sabrina-Poderis.github.io/codigo-sujo/blog</id>
     <title>Código Sujo Blog</title>
     <updated>2025-07-20T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
-    <link rel="alternate" href="https://Sabrina-Poderis.github.io/dirty-code/blog"/>
+    <link rel="alternate" href="https://Sabrina-Poderis.github.io/codigo-sujo/blog"/>
     <subtitle>Código Sujo Blog</subtitle>
-    <icon>https://Sabrina-Poderis.github.io/dirty-code/img/dirty_code_1.svg</icon>
+    <icon>https://Sabrina-Poderis.github.io/codigo-sujo/img/dirty_code_1.svg</icon>
     <entry>
         <title type="html"><![CDATA[Bem-vindo ao Código Sujo]]></title>
-        <id>https://Sabrina-Poderis.github.io/dirty-code/blog/welcome</id>
-        <link href="https://Sabrina-Poderis.github.io/dirty-code/blog/welcome"/>
+        <id>https://Sabrina-Poderis.github.io/codigo-sujo/blog/welcome</id>
+        <link href="https://Sabrina-Poderis.github.io/codigo-sujo/blog/welcome"/>
         <updated>2025-07-20T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[O Código Sujo nasceu como uma piada. Mas como toda boa piada de programador, acabou ficando séria (mais ou menos).]]></summary>
         <content type="html"><![CDATA[<p>O <strong>Código Sujo</strong> nasceu como uma piada. Mas como toda boa piada de programador, acabou ficando séria (mais ou menos).</p>
 <p>Nos inspiramos na <a href="https://x.com/EngineerRabbit/status/1580171906266804224" target="_blank" rel="noopener noreferrer">lendária capa de livro Código Sujo</a> feito pela <a href="https://x.com/EngineerRabbit" target="_blank" rel="noopener noreferrer">Letícia Coelho</a> que parodia o livro <em>Código Limpo</em>, mas fizemos justamente o contrário: um <strong>tutorial completo de más práticas de programação</strong>. Aqui você não vai aprender a escrever código limpo, legível ou eficiente. Aqui você aprende a fazer tudo errado — para nunca mais fazer.</p>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="por-que-ensinar-o-errado">Por que ensinar o errado?<a href="https://sabrina-poderis.github.io/dirty-code/blog/welcome#por-que-ensinar-o-errado" class="hash-link" aria-label="Direct link to Por que ensinar o errado?" title="Direct link to Por que ensinar o errado?">​</a></h2>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="por-que-ensinar-o-errado">Por que ensinar o errado?<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/welcome#por-que-ensinar-o-errado" class="hash-link" aria-label="Direct link to Por que ensinar o errado?" title="Direct link to Por que ensinar o errado?">​</a></h2>
 <p>Ao reforçar as <strong>piores práticas possíveis</strong>, percebemos que é uma forma divertida e eficaz de alertar sobre o que <strong>não fazer</strong>. Mostrar o caminho errado, para ajudar a escolher o certo.</p>
 <p><strong>O que você vai encontrar no Código Sujo:</strong></p>
 <ul>
@@ -25,7 +25,7 @@
 <li>Lições de Go Horse Method aplicadas ao extremo.</li>
 <li>E claro... explicações técnicas sobre por que tudo isso é uma péssima ideia.</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="começou-como-piada-virou-lição">Começou como piada. Virou lição.<a href="https://sabrina-poderis.github.io/dirty-code/blog/welcome#come%C3%A7ou-como-piada-virou-li%C3%A7%C3%A3o" class="hash-link" aria-label="Direct link to Começou como piada. Virou lição." title="Direct link to Começou como piada. Virou lição.">​</a></h2>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="começou-como-piada-virou-lição">Começou como piada. Virou lição.<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/welcome#come%C3%A7ou-como-piada-virou-li%C3%A7%C3%A3o" class="hash-link" aria-label="Direct link to Começou como piada. Virou lição." title="Direct link to Começou como piada. Virou lição.">​</a></h2>
 <p>O objetivo nunca foi promover o caos (apesar de parecer). Nosso projeto existe para <strong>reforçar o valor do código limpo, claro e responsável</strong> — mostrando o desastre que acontece quando se ignora esses princípios.</p>
 <p><strong>Divirta-se. Mas reflita. E depois escreva código melhor.</strong></p>
 <blockquote>
