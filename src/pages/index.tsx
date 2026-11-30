@@ -5,10 +5,7 @@ import Layout from "@theme/Layout";
 
 import { agendaItems } from "../data/agenda";
 import { chapters } from "../data/chapters";
-import {
-  initialKanbanColumns,
-  type KanbanColumnId,
-} from "../data/kanban";
+import { initialKanbanColumns, type KanbanColumnId } from "../data/kanban";
 import { teamMembers } from "../data/team";
 import styles from "./index.module.css";
 
@@ -21,10 +18,14 @@ const kanbanToneClass: Record<KanbanColumnId, string> = {
 export default function Home(): ReactNode {
   const [showSearchError, setShowSearchError] = useState(false);
   const [currentDate, setCurrentDate] = useState("");
-  const [problemErrorColumn, setProblemErrorColumn] = useState<string | null>(null);
+  const [problemErrorColumn, setProblemErrorColumn] = useState<string | null>(
+    null,
+  );
   const [kanbanColumns, setKanbanColumns] = useState(initialKanbanColumns);
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
-  const [dropTargetColumnId, setDropTargetColumnId] = useState<string | null>(null);
+  const [dropTargetColumnId, setDropTargetColumnId] = useState<string | null>(
+    null,
+  );
   const [kanbanAnnouncement, setKanbanAnnouncement] = useState("");
   const coverImage = useBaseUrl("img/book_cover_leticia_coelho.jpeg");
   const astronautImage = useBaseUrl("img/dirty_code_11.svg");
@@ -52,7 +53,12 @@ export default function Home(): ReactNode {
     );
     const task = sourceColumn?.tasks.find((item) => item.id === taskId);
 
-    if (!sourceColumn || !targetColumn || !task || sourceColumn.id === targetColumn.id) {
+    if (
+      !sourceColumn ||
+      !targetColumn ||
+      !task ||
+      sourceColumn.id === targetColumn.id
+    ) {
       return;
     }
 
@@ -299,8 +305,7 @@ export default function Home(): ReactNode {
                 <span />
               </div>
               <p className={styles.burnoutNote}>
-                56 min em deploy e eu nem comecei a compilar.
-                <strong> — tudo sob controle</strong>
+                Se passar, ninguém encosta em nada.
               </p>
             </article>
 
