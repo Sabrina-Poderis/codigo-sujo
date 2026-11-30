@@ -804,9 +804,9 @@
   border-top: 1px solid var(--dash-line);
 }
 
-.articleList > a {
+.articleLink {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) minmax(90px, auto) 12px;
+  grid-template-columns: 24px minmax(0, 1fr) 12px;
   align-items: center;
   gap: 10px;
   min-height: 76px;
@@ -819,36 +819,37 @@
     background 160ms ease;
 }
 
-.articleList > a:hover {
+.articleLink:hover {
   padding: 0 7px;
   color: var(--violet);
   background: rgba(119, 85, 245, 0.05);
 }
 
-.articleList > a > span {
+.articleNumber {
   color: #aaa1b2;
   font-size: 10px;
 }
 
-.articleList > a > div {
+.articleContent {
   display: grid;
   gap: 4px;
   min-width: 0;
 }
 
-.articleList > a > div small {
+.articleChapter {
+  min-width: 0;
   color: var(--violet);
   font-size: 10px;
   letter-spacing: 0.13em;
+  overflow-wrap: anywhere;
 }
 
-.articleList > a > div strong {
-  overflow: hidden;
+.articleTitle {
+  min-width: 0;
   font-size: 15px;
   line-height: 1.4;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .articleList .articleDate {
@@ -857,7 +858,7 @@
   text-align: right;
 }
 
-.articleList > a > b {
+.articleArrow {
   color: #aaa1b2;
   font-size: 15px;
   font-weight: 400;
@@ -1715,7 +1716,7 @@
     padding: 13px;
   }
 
-  .articleList > a {
+  .articleLink {
     grid-template-columns: 20px minmax(0, 1fr) 12px;
     gap: 7px;
   }
@@ -1814,12 +1815,12 @@
     height: 130px;
   }
 
-  .articleList > a {
+  .articleLink {
     grid-template-columns: 20px minmax(0, 1fr) 12px;
     min-height: 52px;
   }
 
-  .articleList > a > div strong {
+  .articleTitle {
     overflow: visible;
     white-space: normal;
     line-height: 1.4;

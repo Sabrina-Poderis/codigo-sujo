@@ -3,6 +3,7 @@ import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import Layout from "@theme/Layout";
 
+import { chapters } from "../data/chapters";
 import styles from "./index.module.css";
 
 type KanbanTask = {
@@ -252,16 +253,24 @@ export default function Home(): ReactNode {
                   type="search"
                   aria-label="Buscar alguma esperança"
                   aria-invalid={showSearchError}
-                  aria-describedby={showSearchError ? "search-error" : undefined}
+                  aria-describedby={
+                    showSearchError ? "search-error" : undefined
+                  }
                   placeholder="Buscar alguma esperança..."
                   onChange={(event) => {
-                    setShowSearchError(event.currentTarget.value.trim().length > 0);
+                    setShowSearchError(
+                      event.currentTarget.value.trim().length > 0,
+                    );
                   }}
                 />
                 <kbd>⌘ K</kbd>
               </form>
               {showSearchError && (
-                <p className={styles.dashboardSearchError} id="search-error" role="alert">
+                <p
+                  className={styles.dashboardSearchError}
+                  id="search-error"
+                  role="alert"
+                >
                   Erro 500: esperança não encontrada
                 </p>
               )}
@@ -314,10 +323,14 @@ export default function Home(): ReactNode {
           </div>
 
           <div className={styles.dashboardSplit}>
-            <article className={`${styles.dashboardCard} ${styles.burnoutCard}`}>
+            <article
+              className={`${styles.dashboardCard} ${styles.burnoutCard}`}
+            >
               <div className={styles.panelMeta}>
                 <span>STATUS DA EQUIPE</span>
-                <b><i /> AO VIVO</b>
+                <b>
+                  <i /> AO VIVO
+                </b>
               </div>
               <h3>Burnout-o-metro</h3>
               <div className={styles.teamMember}>
@@ -341,8 +354,12 @@ export default function Home(): ReactNode {
               <div className={styles.panelMeta}>
                 <span>ÚLTIMOS 6 MESES</span>
                 <div className={styles.trendLegend}>
-                  <span><i className={styles.violetDot} /> Produtividade</span>
-                  <span><i className={styles.acidDot} /> Gambiarra</span>
+                  <span>
+                    <i className={styles.violetDot} /> Produtividade
+                  </span>
+                  <span>
+                    <i className={styles.acidDot} /> Gambiarra
+                  </span>
                 </div>
               </div>
               <h3>Produtividade vs. gambiarra</h3>
@@ -354,11 +371,29 @@ export default function Home(): ReactNode {
                 <span className={styles.trendGridLine} />
                 <span className={styles.trendGridLine} />
                 <span className={styles.trendGridLine} />
-                <svg viewBox="0 0 500 130" preserveAspectRatio="none" aria-hidden="true">
+                <svg
+                  viewBox="0 0 500 130"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
                   <defs>
-                    <linearGradient id="productivityFill" x1="0" x2="0" y1="0" y2="1">
-                      <stop offset="0%" stopColor="var(--violet)" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="var(--violet)" stopOpacity="0" />
+                    <linearGradient
+                      id="productivityFill"
+                      x1="0"
+                      x2="0"
+                      y1="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="0%"
+                        stopColor="var(--violet)"
+                        stopOpacity="0.22"
+                      />
+                      <stop
+                        offset="100%"
+                        stopColor="var(--violet)"
+                        stopOpacity="0"
+                      />
                     </linearGradient>
                   </defs>
                   <path
@@ -378,41 +413,55 @@ export default function Home(): ReactNode {
                 </svg>
               </div>
               <div className={styles.trendMonths} aria-hidden="true">
-                <span>JAN</span><span>FEV</span><span>MAR</span><span>ABR</span><span>MAI</span><span>JUN</span>
+                <span>JAN</span>
+                <span>FEV</span>
+                <span>MAR</span>
+                <span>ABR</span>
+                <span>MAI</span>
+                <span>JUN</span>
               </div>
             </article>
           </div>
 
           <div className={`${styles.dashboardSplit} ${styles.contentSplit}`}>
-            <article className={`${styles.dashboardCard} ${styles.articlesCard}`}>
+            <article
+              className={`${styles.dashboardCard} ${styles.articlesCard}`}
+            >
               <div className={styles.panelMeta}>
                 <span>CONHECIMENTO DUVIDOSO</span>
-                <Link to="/docs/chapters">Ver todos <b>→</b></Link>
+                <Link to="/docs/chapters">
+                  Ver todos <b>→</b>
+                </Link>
               </div>
               <h3>Artigos recentes</h3>
               <div className={styles.articleList}>
-                <Link to="/docs/chapter-1">
-                  <span>01</span>
-                  <div><small>ARQUITETURA</small><strong>Singleton global: uma história de amor e acoplamento</strong></div>
-                  <small className={styles.articleDate}>8 min de arrependimento</small>
-                  <b aria-hidden="true">›</b>
-                </Link>
-                <Link to="/docs/chapters">
-                  <span>02</span>
-                  <div><small>CARREIRA</small><strong>Como parecer ocupado enquanto o build roda</strong></div>
-                  <small className={styles.articleDate}>5 min de arrependimento</small>
-                  <b aria-hidden="true">›</b>
-                </Link>
-                <Link to="/docs/chapters">
-                  <span>03</span>
-                  <div><small>CÓDIGO</small><strong>A arte de nomear variáveis como x, xx e final2</strong></div>
-                  <small className={styles.articleDate}>11 min de arrependimento</small>
-                  <b aria-hidden="true">›</b>
-                </Link>
+                {chapters.map((chapter) => (
+                  <Link
+                    className={styles.articleLink}
+                    key={chapter.number}
+                    to={`/docs/chapter-${chapter.number}`}
+                  >
+                    <span className={styles.articleNumber}>
+                      {String(chapter.number).padStart(2, "0")}
+                    </span>
+                    <div className={styles.articleContent}>
+                      <small className={styles.articleChapter}>
+                        Capítulo {chapter.number}: {chapter.name}
+                      </small>
+                      <strong className={styles.articleTitle}>
+                        {chapter.summary}
+                      </strong>
+                    </div>
+                    <b className={styles.articleArrow} aria-hidden="true">
+                      ›
+                    </b>
+                  </Link>
+                ))}
               </div>
             </article>
-
-            <article className={`${styles.dashboardCard} ${styles.calendarCard}`}>
+            <article
+              className={`${styles.dashboardCard} ${styles.calendarCard}`}
+            >
               <div className={styles.panelMeta}>
                 <span>
                   {calendarMonth
@@ -424,7 +473,8 @@ export default function Home(): ReactNode {
                   aria-hidden="true"
                   title="Esses botões não funcionam"
                 >
-                  <span>‹</span><b>›</b>
+                  <span>‹</span>
+                  <b>›</b>
                 </div>
               </div>
               <h3>Calendário</h3>
@@ -447,7 +497,11 @@ export default function Home(): ReactNode {
                       ["Q", "Quinta-feira"],
                       ["S", "Sexta-feira"],
                       ["S", "Sábado"],
-                    ].map(([day, fullDay]) => <th scope="col" aria-label={fullDay} key={fullDay}>{day}</th>)}
+                    ].map(([day, fullDay]) => (
+                      <th scope="col" aria-label={fullDay} key={fullDay}>
+                        {day}
+                      </th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
@@ -455,11 +509,25 @@ export default function Home(): ReactNode {
                     <tr key={weekIndex}>
                       {week.map((date, dayIndex) => (
                         <td key={`${weekIndex}-${dayIndex}`}>
-                          <span className={`${styles.calendarDay} ${date.isCurrentMonth ? "" : styles.otherMonthDay}`}>
-                            {date.isToday
-                              ? <time className={styles.selectedDay} dateTime={date.dateTime}>{date.day}</time>
-                              : date.day}
-                            {date.hasEvent && <i className={styles.calendarEvent} aria-hidden="true" />}
+                          <span
+                            className={`${styles.calendarDay} ${date.isCurrentMonth ? "" : styles.otherMonthDay}`}
+                          >
+                            {date.isToday ? (
+                              <time
+                                className={styles.selectedDay}
+                                dateTime={date.dateTime}
+                              >
+                                {date.day}
+                              </time>
+                            ) : (
+                              date.day
+                            )}
+                            {date.hasEvent && (
+                              <i
+                                className={styles.calendarEvent}
+                                aria-hidden="true"
+                              />
+                            )}
                           </span>
                         </td>
                       ))}
@@ -474,7 +542,9 @@ export default function Home(): ReactNode {
             <article className={`${styles.dashboardCard} ${styles.kanbanCard}`}>
               <div className={styles.panelMeta}>
                 <span>SPRINT 47 — ATRASADA</span>
-                <span className={styles.kanbanTools} aria-hidden="true">☷　⌕　•••</span>
+                <span className={styles.kanbanTools} aria-hidden="true">
+                  ☷　⌕　•••
+                </span>
               </div>
               <h3>Kanban da sobrevivência</h3>
               <div className={styles.kanbanColumns}>
@@ -499,8 +569,13 @@ export default function Home(): ReactNode {
                       setDropTargetColumnId(null);
                     }}
                   >
-                    <div className={`${styles.kanbanColumnHead} ${column.tone}`}>
-                      <span><i /> {column.title}</span><small>{column.count}</small>
+                    <div
+                      className={`${styles.kanbanColumnHead} ${column.tone}`}
+                    >
+                      <span>
+                        <i /> {column.title}
+                      </span>
+                      <small>{column.count}</small>
                     </div>
                     {column.tasks.map((task) => (
                       <div
@@ -522,17 +597,23 @@ export default function Home(): ReactNode {
                         onKeyDown={(event) => {
                           if (
                             !event.altKey ||
-                            (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+                            (event.key !== "ArrowLeft" &&
+                              event.key !== "ArrowRight")
                           ) {
                             return;
                           }
 
                           event.preventDefault();
                           const currentIndex = kanbanColumns.findIndex((item) =>
-                            item.tasks.some((kanbanTask) => kanbanTask.id === task.id),
+                            item.tasks.some(
+                              (kanbanTask) => kanbanTask.id === task.id,
+                            ),
                           );
                           const targetColumn =
-                            kanbanColumns[currentIndex + (event.key === "ArrowRight" ? 1 : -1)];
+                            kanbanColumns[
+                              currentIndex +
+                                (event.key === "ArrowRight" ? 1 : -1)
+                            ];
 
                           if (targetColumn) {
                             moveKanbanTask(task.id, targetColumn.id);
@@ -541,7 +622,9 @@ export default function Home(): ReactNode {
                       >
                         <small className={column.tone}>URGENTE</small>
                         <strong>{task.title}</strong>
-                        <span className={styles.taskMeta}>{task.estimate}　·　JS</span>
+                        <span className={styles.taskMeta}>
+                          {task.estimate}　·　JS
+                        </span>
                       </div>
                     ))}
                     <div className={styles.addTaskWrap}>
@@ -588,25 +671,73 @@ export default function Home(): ReactNode {
               <h3>Agenda do dia</h3>
               <ol className={styles.agendaList}>
                 {[
-                  { time: "09:00", title: "Daily do pré-daily", note: "O alinhamento antes do alinhamento" },
-                  { time: "10:00", title: "Revisar pendências", note: "O que ficou para ontem continua aqui" },
-                  { time: "11:00", title: "Alinhamento técnico", note: "Quatro pessoas, sete opiniões" },
-                  { time: "12:00", title: "Almoço", note: "Pausa para recarregar (sem garantias)", lunch: true },
-                  { time: "13:00", title: "Comitê de sobrevivência", note: "Pauta: continuar sobrevivendo" },
-                  { time: "14:00", title: "Deploy preventivo", note: "Prevenir é melhor que explicar" },
-                  { time: "15:00", title: "Revisão de bugs", note: "O bug voltou com companhia" },
-                  { time: "16:00", title: "Correção urgente", note: "Urgente desde a semana passada" },
-                  { time: "17:00", title: "Atualizar status", note: "Tudo segue sob controle (não segue)" },
-                  { time: "18:00", title: "Encerrar expediente", note: "Só mais um último commit" },
+                  {
+                    time: "09:00",
+                    title: "Daily do pré-daily",
+                    note: "O alinhamento antes do alinhamento",
+                  },
+                  {
+                    time: "10:00",
+                    title: "Revisar pendências",
+                    note: "O que ficou para ontem continua aqui",
+                  },
+                  {
+                    time: "11:00",
+                    title: "Alinhamento técnico",
+                    note: "Quatro pessoas, sete opiniões",
+                  },
+                  {
+                    time: "12:00",
+                    title: "Almoço",
+                    note: "Pausa para recarregar (sem garantias)",
+                    lunch: true,
+                  },
+                  {
+                    time: "13:00",
+                    title: "Comitê de sobrevivência",
+                    note: "Pauta: continuar sobrevivendo",
+                  },
+                  {
+                    time: "14:00",
+                    title: "Deploy preventivo",
+                    note: "Prevenir é melhor que explicar",
+                  },
+                  {
+                    time: "15:00",
+                    title: "Revisão de bugs",
+                    note: "O bug voltou com companhia",
+                  },
+                  {
+                    time: "16:00",
+                    title: "Correção urgente",
+                    note: "Urgente desde a semana passada",
+                  },
+                  {
+                    time: "17:00",
+                    title: "Atualizar status",
+                    note: "Tudo segue sob controle (não segue)",
+                  },
+                  {
+                    time: "18:00",
+                    title: "Encerrar expediente",
+                    note: "Só mais um último commit",
+                  },
                 ].map(({ time, title, note, lunch }) => (
-                  <li className={lunch ? styles.lunchItem : undefined} key={time}>
+                  <li
+                    className={lunch ? styles.lunchItem : undefined}
+                    key={time}
+                  >
                     <time>{time}</time>
-                    <span><strong>{title}</strong><small>{note}</small></span>
+                    <span>
+                      <strong>{title}</strong>
+                      <small>{note}</small>
+                    </span>
                   </li>
                 ))}
               </ol>
               <div className={styles.agendaAlert}>
-                <span>1 BUG CRÍTICO ATIVO</span><b>↗ DETALHES</b>
+                <span>1 BUG CRÍTICO ATIVO</span>
+                <b>↗ DETALHES</b>
               </div>
             </article>
           </div>
