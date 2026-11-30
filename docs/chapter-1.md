@@ -2,8 +2,8 @@
 sidebar_position: 3
 id: capitulo-1
 slug: chapter-1
-title: "📖 Capítulo 1 – Clean Code é Coisa De Otário"
-sidebar_label: "Capítulo 1 – Clean Code é Coisa De Otári"
+title: "📖 Capítulo 1 – Variáveis Genéricas e Significados Ocultos"
+sidebar_label: "Capítulo 1 – Variáveis Genéricas e Significados Ocultos"
 ---
 
 > Desenvolvedor raiz não formata, não comenta, não testa. Só entrega (e tem burnout).
