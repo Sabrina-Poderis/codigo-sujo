@@ -411,17 +411,27 @@
   font-size: 12px;
 }
 
+.dashboardSearchWrap {
+  flex: 0 1 270px;
+  width: min(270px, 34%);
+  margin-top: 6px;
+}
+
 .dashboardSearch {
   display: flex;
   align-items: center;
   gap: 9px;
-  width: min(270px, 34%);
+  width: 100%;
   min-height: 36px;
-  margin-top: 6px;
   padding: 0 10px;
   border: 1px solid var(--dash-line);
   background: #101014;
   color: var(--dash-muted);
+}
+
+.dashboardSearch:focus-within {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--violet), transparent 82%);
 }
 
 .dashboardSearch > span {
@@ -449,6 +459,15 @@
   border: 1px solid #302c35;
   color: #aaa1b2;
   font: 10px "Courier New", monospace;
+}
+
+.dashboardSearchError {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid #ff6a83;
+  color: #ff9aab;
+  background: rgba(255, 106, 131, 0.08);
+  font: 11px / 1.4 "Courier New", monospace;
 }
 
 .metricGrid {
@@ -1644,6 +1663,11 @@
   }
 
   .dashboardSearch {
+    width: 100%;
+    margin: 0;
+  }
+
+  .dashboardSearchWrap {
     width: 100%;
     margin: 0;
   }

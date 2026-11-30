@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import Layout from "@theme/Layout";
@@ -6,6 +6,7 @@ import Layout from "@theme/Layout";
 import styles from "./index.module.css";
 
 export default function Home(): ReactNode {
+  const [showSearchError, setShowSearchError] = useState(false);
   const coverImage = useBaseUrl("img/book_cover_leticia_coelho.jpeg");
   const astronautImage = useBaseUrl("img/dirty_code_11.svg");
   const stampImage = useBaseUrl("img/go-horse.jpg");
@@ -90,11 +91,34 @@ export default function Home(): ReactNode {
                 Quarta-feira, 14 de maio — os bugs continuam firmes.
               </p>
             </div>
-            <label className={styles.dashboardSearch}>
-              <span aria-hidden="true">⌕</span>
-              <input type="search" placeholder="Buscar alguma esperança..." />
-              <kbd>⌘ K</kbd>
-            </label>
+            <div className={styles.dashboardSearchWrap}>
+              <form
+                className={styles.dashboardSearch}
+                role="search"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setShowSearchError(true);
+                }}
+              >
+                <span aria-hidden="true">⌕</span>
+                <input
+                  type="search"
+                  aria-label="Buscar alguma esperança"
+                  aria-invalid={showSearchError}
+                  aria-describedby={showSearchError ? "search-error" : undefined}
+                  placeholder="Buscar alguma esperança..."
+                  onChange={(event) => {
+                    setShowSearchError(event.currentTarget.value.trim().length > 0);
+                  }}
+                />
+                <kbd>⌘ K</kbd>
+              </form>
+              {showSearchError && (
+                <p className={styles.dashboardSearchError} id="search-error" role="alert">
+                  Erro 500: esperança não encontrada
+                </p>
+              )}
+            </div>
           </header>
 
           <div className={styles.metricGrid}>
