@@ -135,18 +135,6 @@
   text-shadow: 0 0 32px color-mix(in srgb, var(--violet), transparent 60%);
 }
 
-.hero h1 span::after {
-  content: "";
-  position: absolute;
-  height: 4px;
-  left: 0;
-  right: -3%;
-  bottom: -10px;
-  background: var(--acid);
-  transform: rotate(-1.5deg);
-  box-shadow: 0 0 15px color-mix(in srgb, var(--acid), transparent 45%);
-}
-
 .intro {
   max-width: 370px;
   color: #aaa1b2;
@@ -1016,6 +1004,7 @@
 
 .taskCard > strong {
   color: #ddd7e2;
+  font-family: "Courier New", monospace;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;

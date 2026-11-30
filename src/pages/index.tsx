@@ -392,7 +392,7 @@ export default function Home(): ReactNode {
                   Ver todos <b>→</b>
                 </Link>
               </div>
-              <h3>Artigos recentes</h3>
+              <h3>Capítulos</h3>
               <div className={styles.articleList}>
                 {chapters.map((chapter) => (
                   <Link
