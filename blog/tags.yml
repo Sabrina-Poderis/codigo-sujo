@@ -1,39 +1,24 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
-
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
-
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
-
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
-
 programacao:
   label: Programação
   permalink: /programacao
-  description: Hola tag description
+  description: Código, ferramentas e decisões técnicas — inclusive as que parecem melhores na sexta-feira.
 
 humor:
   label: Humor
   permalink: /humor
-  description: Humor tag description
+  description: Piadas, ironias e situações absurdamente familiares para quem vive de código.
 
 gohorse: 
   label: Go Horse
   permalink: /gohorse
-  description: gohorse tag description
+  description: Improvisos que resolvem agora e deixam uma história para o próximo deploy.
 
 antipatterns:
   label: Anti-Patterns
   permalink: /antipatterns
-  description: antipatterns tag description
+  description: Práticas que parecem atalhos, mas transformam manutenção em esporte radical.
+
+carreira:
+  label: Carreira
+  permalink: /carreira
+  description: Sobrevivência, crescimento e decisões duvidosas no caminho de uma carreira em tecnologia.
