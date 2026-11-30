@@ -1,15 +1,76 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import Layout from "@theme/Layout";
 
 import styles from "./index.module.css";
 
+function getCalendarWeeks(today: Date) {
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const firstWeekday = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+  const eventDays = new Set([5, 9, 13, 20]);
+
+  const days = Array.from({ length: cellCount }, (_, index) => {
+    const date = new Date(year, month, index - firstWeekday + 1);
+    const dateYear = date.getFullYear();
+    const dateMonth = date.getMonth();
+    const day = date.getDate();
+    const isCurrentMonth = dateMonth === month;
+
+    return {
+      day,
+      isCurrentMonth,
+      isToday:
+        dateYear === today.getFullYear() &&
+        dateMonth === today.getMonth() &&
+        day === today.getDate(),
+      hasEvent: isCurrentMonth && eventDays.has(day),
+      dateTime: [
+        dateYear,
+        String(dateMonth + 1).padStart(2, "0"),
+        String(day).padStart(2, "0"),
+      ].join("-"),
+    };
+  });
+
+  return Array.from({ length: cellCount / 7 }, (_, index) =>
+    days.slice(index * 7, (index + 1) * 7),
+  );
+}
+
 export default function Home(): ReactNode {
   const [showSearchError, setShowSearchError] = useState(false);
+  const [currentDate, setCurrentDate] = useState("");
+  const [calendarDate, setCalendarDate] = useState<Date | null>(null);
   const coverImage = useBaseUrl("img/book_cover_leticia_coelho.jpeg");
   const astronautImage = useBaseUrl("img/dirty_code_11.svg");
   const stampImage = useBaseUrl("img/go-horse.jpg");
+
+  useEffect(() => {
+    const now = new Date();
+    const formattedDate = new Intl.DateTimeFormat("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+    }).format(now);
+
+    setCalendarDate(now);
+    setCurrentDate(
+      `${formattedDate.charAt(0).toLocaleUpperCase("pt-BR")}${formattedDate.slice(1)}`,
+    );
+  }, []);
+
+  const calendarMonth = calendarDate
+    ? new Intl.DateTimeFormat("pt-BR", {
+        month: "long",
+        year: "numeric",
+      }).format(calendarDate)
+    : "";
+  const calendarWeeks = calendarDate ? getCalendarWeeks(calendarDate) : [];
+
   return (
     <Layout
       title="Código Sujo"
@@ -88,7 +149,7 @@ export default function Home(): ReactNode {
                 Visão geral do <span>caos.</span>
               </h2>
               <p className={styles.dashboardSubtitle}>
-                Quarta-feira, 14 de maio — os bugs continuam firmes.
+                {currentDate || "Hoje"} — os bugs continuam firmes.
               </p>
             </div>
             <div className={styles.dashboardSearchWrap}>
@@ -267,13 +328,29 @@ export default function Home(): ReactNode {
 
             <article className={`${styles.dashboardCard} ${styles.calendarCard}`}>
               <div className={styles.panelMeta}>
-                <span>MAIO 2025</span>
-                <div className={styles.calendarArrows} aria-hidden="true">
+                <span>
+                  {calendarMonth
+                    ? calendarMonth.toLocaleUpperCase("pt-BR")
+                    : "CARREGANDO"}
+                </span>
+                <div
+                  className={styles.calendarArrows}
+                  aria-hidden="true"
+                  title="Esses botões não funcionam"
+                >
                   <span>‹</span><b>›</b>
                 </div>
               </div>
               <h3>Calendário</h3>
-              <table className={styles.calendar} aria-label="Calendário de maio de 2025">
+              <table
+                className={styles.calendar}
+                aria-label={
+                  calendarMonth
+                    ? `Calendário de ${calendarMonth}`
+                    : "Calendário carregando"
+                }
+                aria-busy={!calendarDate}
+              >
                 <thead>
                   <tr>
                     {[
@@ -288,61 +365,15 @@ export default function Home(): ReactNode {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    [
-                      { day: "27", muted: true },
-                      { day: "28", muted: true },
-                      { day: "29", muted: true },
-                      { day: "30", muted: true },
-                      { day: "1" },
-                      { day: "2" },
-                      { day: "3" },
-                    ],
-                    [
-                      { day: "4" },
-                      { day: "5", event: true },
-                      { day: "6" },
-                      { day: "7" },
-                      { day: "8" },
-                      { day: "9", event: true },
-                      { day: "10" },
-                    ],
-                    [
-                      { day: "11" },
-                      { day: "12" },
-                      { day: "13", event: true },
-                      { day: "14" },
-                      { day: "15" },
-                      { day: "16" },
-                      { day: "17" },
-                    ],
-                    [
-                      { day: "18" },
-                      { day: "19" },
-                      { day: "20", event: true },
-                      { day: "21" },
-                      { day: "22" },
-                      { day: "23" },
-                      { day: "24" },
-                    ],
-                    [
-                      { day: "25" },
-                      { day: "26" },
-                      { day: "27" },
-                      { day: "28" },
-                      { day: "29" },
-                      { day: "30" },
-                      { day: "31" },
-                    ],
-                  ].map((week, weekIndex) => (
+                  {calendarWeeks.map((week, weekIndex) => (
                     <tr key={weekIndex}>
                       {week.map((date, dayIndex) => (
                         <td key={`${weekIndex}-${dayIndex}`}>
-                          <span className={`${styles.calendarDay} ${date.muted ? styles.otherMonthDay : ""}`}>
-                            {date.day === "14"
-                              ? <time className={styles.selectedDay} dateTime="2025-05-14">{date.day}</time>
+                          <span className={`${styles.calendarDay} ${date.isCurrentMonth ? "" : styles.otherMonthDay}`}>
+                            {date.isToday
+                              ? <time className={styles.selectedDay} dateTime={date.dateTime}>{date.day}</time>
                               : date.day}
-                            {date.event && <i className={styles.calendarEvent} aria-hidden="true" />}
+                            {date.hasEvent && <i className={styles.calendarEvent} aria-hidden="true" />}
                           </span>
                         </td>
                       ))}
@@ -406,12 +437,18 @@ export default function Home(): ReactNode {
               <h3>Agenda do dia</h3>
               <ol className={styles.agendaList}>
                 {[
-                  ["09:00", "Daily do pré-daily", "O alinhamento antes do alinhamento"],
-                  ["10:30", "Alinhamento do alinhamento", "30 min que poderiam ser um e-mail"],
-                  ["13:00", "Comitê de sobrevivência", "Pauta: continuar sobrevivendo"],
-                  ["15:30", "Revisar por que nada mudou", "A resposta é sempre dependências"],
-                ].map(([time, title, note], index) => (
-                  <li className={styles[`agendaTone${index + 1}`]} key={time}>
+                  { time: "09:00", title: "Daily do pré-daily", note: "O alinhamento antes do alinhamento" },
+                  { time: "10:00", title: "Revisar pendências", note: "O que ficou para ontem continua aqui" },
+                  { time: "11:00", title: "Alinhamento técnico", note: "Quatro pessoas, sete opiniões" },
+                  { time: "12:00", title: "Almoço", note: "Pausa para recarregar (sem garantias)", lunch: true },
+                  { time: "13:00", title: "Comitê de sobrevivência", note: "Pauta: continuar sobrevivendo" },
+                  { time: "14:00", title: "Deploy preventivo", note: "Prevenir é melhor que explicar" },
+                  { time: "15:00", title: "Revisão de bugs", note: "O bug voltou com companhia" },
+                  { time: "16:00", title: "Correção urgente", note: "Urgente desde a semana passada" },
+                  { time: "17:00", title: "Atualizar status", note: "Tudo segue sob controle (não segue)" },
+                  { time: "18:00", title: "Encerrar expediente", note: "Só mais um último commit" },
+                ].map(({ time, title, note, lunch }) => (
+                  <li className={lunch ? styles.lunchItem : undefined} key={time}>
                     <time>{time}</time>
                     <span><strong>{title}</strong><small>{note}</small></span>
                   </li>
