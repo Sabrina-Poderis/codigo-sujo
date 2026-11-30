@@ -974,6 +974,24 @@
   background: rgba(255, 255, 255, 0.018);
 }
 
+.kanbanColumnDropTarget {
+  outline: 1px dashed var(--violet);
+  outline-offset: -2px;
+  background: rgba(119, 85, 245, 0.08);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .kanbanColumnHead {
   display: flex;
   justify-content: space-between;
@@ -1021,6 +1039,23 @@
   padding: 9px 7px 7px;
   border: 1px solid #2a2630;
   background: #111014;
+}
+
+.taskCard[draggable="true"] {
+  cursor: grab;
+}
+
+.taskCard[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.taskCardDragging {
+  opacity: 0.45;
+}
+
+.taskCard:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
 }
 
 .taskCard > small {

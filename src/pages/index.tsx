@@ -5,6 +5,50 @@ import Layout from "@theme/Layout";
 
 import styles from "./index.module.css";
 
+type KanbanTask = {
+  id: string;
+  title: string;
+  estimate: string;
+};
+
+type KanbanColumn = {
+  id: string;
+  title: string;
+  count: number;
+  tone: string;
+  tasks: KanbanTask[];
+};
+
+const initialKanbanColumns: KanbanColumn[] = [
+  {
+    id: "todo",
+    title: "TO DO",
+    count: 12,
+    tone: styles.todoTone,
+    tasks: [
+      { id: "legacy-refactor", title: "Refatorar o legado todo", estimate: "4h" },
+      { id: "intermittent-bug", title: "Resolver o bug “intermitente”", estimate: "1d" },
+    ],
+  },
+  {
+    id: "doing",
+    title: "DOING",
+    count: 4,
+    tone: styles.doingTone,
+    tasks: [
+      { id: "production-hotfix", title: "Ajuste rápido em produção", estimate: "4h" },
+      { id: "write-docs", title: "Documentar depois", estimate: "1d" },
+    ],
+  },
+  {
+    id: "done",
+    title: "DONE",
+    count: 1,
+    tone: styles.doneTone,
+    tasks: [{ id: "create-board", title: "Criar o board", estimate: "4h" }],
+  },
+];
+
 function getCalendarWeeks(today: Date) {
   const year = today.getFullYear();
   const month = today.getMonth();
@@ -46,6 +90,10 @@ export default function Home(): ReactNode {
   const [currentDate, setCurrentDate] = useState("");
   const [calendarDate, setCalendarDate] = useState<Date | null>(null);
   const [problemErrorColumn, setProblemErrorColumn] = useState<string | null>(null);
+  const [kanbanColumns, setKanbanColumns] = useState(initialKanbanColumns);
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [dropTargetColumnId, setDropTargetColumnId] = useState<string | null>(null);
+  const [kanbanAnnouncement, setKanbanAnnouncement] = useState("");
   const coverImage = useBaseUrl("img/book_cover_leticia_coelho.jpeg");
   const astronautImage = useBaseUrl("img/dirty_code_11.svg");
   const stampImage = useBaseUrl("img/go-horse.jpg");
@@ -71,6 +119,43 @@ export default function Home(): ReactNode {
       }).format(calendarDate)
     : "";
   const calendarWeeks = calendarDate ? getCalendarWeeks(calendarDate) : [];
+
+  const moveKanbanTask = (taskId: string, targetColumnId: string) => {
+    const sourceColumn = kanbanColumns.find((column) =>
+      column.tasks.some((task) => task.id === taskId),
+    );
+    const targetColumn = kanbanColumns.find(
+      (column) => column.id === targetColumnId,
+    );
+    const task = sourceColumn?.tasks.find((item) => item.id === taskId);
+
+    if (!sourceColumn || !targetColumn || !task || sourceColumn.id === targetColumn.id) {
+      return;
+    }
+
+    setKanbanColumns((columns) =>
+      columns.map((column) => {
+        if (column.id === sourceColumn.id) {
+          return {
+            ...column,
+            count: column.count - 1,
+            tasks: column.tasks.filter((item) => item.id !== taskId),
+          };
+        }
+
+        if (column.id === targetColumn.id) {
+          return {
+            ...column,
+            count: column.count + 1,
+            tasks: [...column.tasks, task],
+          };
+        }
+
+        return column;
+      }),
+    );
+    setKanbanAnnouncement(`${task.title} movido para ${targetColumn.title}.`);
+  };
 
   return (
     <Layout
@@ -393,35 +478,70 @@ export default function Home(): ReactNode {
               </div>
               <h3>Kanban da sobrevivência</h3>
               <div className={styles.kanbanColumns}>
-                {[
-                  {
-                    title: "TO DO",
-                    count: "12",
-                    tone: styles.todoTone,
-                    tasks: ["Refatorar o legado todo", "Resolver o bug “intermitente”"],
-                  },
-                  {
-                    title: "DOING",
-                    count: "4",
-                    tone: styles.doingTone,
-                    tasks: ["Ajuste rápido em produção", "Documentar depois"],
-                  },
-                  {
-                    title: "DONE",
-                    count: "1",
-                    tone: styles.doneTone,
-                    tasks: ["Criar o board"],
-                  },
-                ].map((column) => (
-                  <div className={styles.kanbanColumn} key={column.title}>
+                {kanbanColumns.map((column) => (
+                  <div
+                    className={`${styles.kanbanColumn} ${dropTargetColumnId === column.id ? styles.kanbanColumnDropTarget : ""}`}
+                    key={column.id}
+                    role="group"
+                    aria-label={`${column.title} raia`}
+                    onDragOver={(event) => {
+                      event.preventDefault();
+                      event.dataTransfer.dropEffect = "move";
+                      setDropTargetColumnId(column.id);
+                    }}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      moveKanbanTask(
+                        event.dataTransfer.getData("text/plain"),
+                        column.id,
+                      );
+                      setDraggedTaskId(null);
+                      setDropTargetColumnId(null);
+                    }}
+                  >
                     <div className={`${styles.kanbanColumnHead} ${column.tone}`}>
                       <span><i /> {column.title}</span><small>{column.count}</small>
                     </div>
-                    {column.tasks.map((task, index) => (
-                      <div className={styles.taskCard} key={task}>
+                    {column.tasks.map((task) => (
+                      <div
+                        className={`${styles.taskCard} ${draggedTaskId === task.id ? styles.taskCardDragging : ""}`}
+                        key={task.id}
+                        draggable
+                        role="group"
+                        aria-label={`${task.title}. Arraste para outra raia ou use Alt + seta esquerda/direita.`}
+                        tabIndex={0}
+                        onDragStart={(event) => {
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", task.id);
+                          setDraggedTaskId(task.id);
+                        }}
+                        onDragEnd={() => {
+                          setDraggedTaskId(null);
+                          setDropTargetColumnId(null);
+                        }}
+                        onKeyDown={(event) => {
+                          if (
+                            !event.altKey ||
+                            (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+                          ) {
+                            return;
+                          }
+
+                          event.preventDefault();
+                          const currentIndex = kanbanColumns.findIndex((item) =>
+                            item.tasks.some((kanbanTask) => kanbanTask.id === task.id),
+                          );
+                          const targetColumn =
+                            kanbanColumns[currentIndex + (event.key === "ArrowRight" ? 1 : -1)];
+
+                          if (targetColumn) {
+                            moveKanbanTask(task.id, targetColumn.id);
+                          }
+                        }}
+                      >
                         <small className={column.tone}>URGENTE</small>
-                        <strong>{task}</strong>
-                        <span className={styles.taskMeta}>{index === 0 ? "4h" : "1d"}　·　JS</span>
+                        <strong>{task.title}</strong>
+                        <span className={styles.taskMeta}>{task.estimate}　·　JS</span>
                       </div>
                     ))}
                     <div className={styles.addTaskWrap}>
@@ -455,6 +575,9 @@ export default function Home(): ReactNode {
                   </div>
                 ))}
               </div>
+              <p className={styles.visuallyHidden} aria-live="polite">
+                {kanbanAnnouncement}
+              </p>
             </article>
 
             <article className={`${styles.dashboardCard} ${styles.agendaCard}`}>
