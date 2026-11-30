@@ -6,6 +6,8 @@ title: "📖 Capítulo 6 – Erros genéricos e destratados"
 sidebar_label: "Capítulo 6 – Erros genéricos e destratados"
 ---
 
+> Trate seus erros apenas quando o sistema cair. Afinal é uma ótima experiência de coworking ficar preso por 4 horas numa warrom as 18:47 de uma quinta-feira por conta de um problema que poderia ter sido percebido antes (trauma da autora).
+
 # ❌ Erros genéricos e destratados
 
 Um sistema não precisa informar exatamente o que deu errado. Basta dizer “algo deu errado”, preferencialmente depois de remover o identificador da requisição, a causa original e o único arquivo de log que poderia ajudar.

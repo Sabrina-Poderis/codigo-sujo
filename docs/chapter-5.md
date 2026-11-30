@@ -6,6 +6,8 @@ title: "📖 Capítulo 5 – Objetos Com Síndrome de Deus"
 sidebar_label: "Capítulo 5 – Objetos Com Síndrome de Deus"
 ---
 
+> Objetos que fazem tudo, sabem de tudo e controlam tudo.
+
 # 🛐 Objetos Com Síndrome de Deus
 
 Há objetos que representam uma ideia do domínio. Outros representam o domínio, a infraestrutura, a interface, o faturamento e, por precaução, o manual de instruções da cafeteira.
