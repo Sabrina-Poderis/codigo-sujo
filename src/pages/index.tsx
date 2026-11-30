@@ -9,6 +9,7 @@ import {
   initialKanbanColumns,
   type KanbanColumnId,
 } from "../data/kanban";
+import { teamMembers } from "../data/team";
 import styles from "./index.module.css";
 
 const kanbanToneClass: Record<KanbanColumnId, string> = {
@@ -254,13 +255,45 @@ export default function Home(): ReactNode {
                 </b>
               </div>
               <h3>Burnout-o-metro</h3>
-              <div className={styles.teamMember}>
-                <span className={styles.avatar}>JS</span>
-                <span>
-                  <strong>João da Silva</strong>
-                  <small>Senior Full Stack Overthinker</small>
-                </span>
-                <span className={styles.memberMood}>ENTREGUE</span>
+              <div className={styles.teamMembers}>
+                {teamMembers.map((member) => (
+                  <div className={styles.teamMember} key={member.id}>
+                    <img
+                      className={styles.avatar}
+                      src={member.imageUrl}
+                      alt={`Foto de ${member.name}`}
+                    />
+                    <span className={styles.memberInfo}>
+                      <strong>
+                        <a
+                          className={styles.memberProfile}
+                          href={member.profileUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {member.name}
+                        </a>
+                      </strong>
+                      <small>{member.title}</small>
+                    </span>
+                    <div
+                      className={styles.memberSocials}
+                      aria-label={`Redes sociais de ${member.name}`}
+                    >
+                      {member.socials.map((social) => (
+                        <a
+                          className={styles.socialLink}
+                          href={social.url}
+                          key={social.name}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {social.name}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
               <div className={styles.meterTrack}>
                 <span />

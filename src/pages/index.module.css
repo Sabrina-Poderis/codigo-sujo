@@ -630,11 +630,17 @@
   min-height: 178px;
 }
 
+.teamMembers {
+  display: grid;
+  gap: 4px;
+}
+
 .teamMember {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 4px 0 10px;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0;
 }
 
 .avatar {
@@ -643,14 +649,17 @@
   place-items: center;
   width: 36px;
   height: 36px;
+  border-radius: 50%;
   color: #c4b5ff;
   background: #292139;
   font-size: 12px;
+  object-fit: cover;
 }
 
-.teamMember > span:nth-child(2) {
+.memberInfo {
   display: grid;
   gap: 3px;
+  flex: 1;
   min-width: 0;
 }
 
@@ -664,12 +673,37 @@
   font-size: 10px;
 }
 
-.memberMood {
-  margin-left: auto;
+.memberProfile {
+  color: inherit;
+  text-decoration: none;
+}
+
+.memberProfile:hover,
+.memberProfile:focus-visible {
+  color: var(--acid);
+}
+
+.memberSocials {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.socialLink {
   padding: 4px 5px;
   border: 1px solid rgba(240, 78, 155, 0.35);
-  color: #f04e9b;
-  font-size: 9px;
+  color: #d7caff;
+  font: 10px Arial, sans-serif;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.socialLink:hover,
+.socialLink:focus-visible {
+  border-color: var(--violet);
+  color: var(--violet);
 }
 
 .meterTrack {
