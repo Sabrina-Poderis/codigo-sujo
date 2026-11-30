@@ -50,46 +50,9 @@ const initialKanbanColumns: KanbanColumn[] = [
   },
 ];
 
-function getCalendarWeeks(today: Date) {
-  const year = today.getFullYear();
-  const month = today.getMonth();
-  const firstWeekday = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
-  const eventDays = new Set([5, 9, 13, 20]);
-
-  const days = Array.from({ length: cellCount }, (_, index) => {
-    const date = new Date(year, month, index - firstWeekday + 1);
-    const dateYear = date.getFullYear();
-    const dateMonth = date.getMonth();
-    const day = date.getDate();
-    const isCurrentMonth = dateMonth === month;
-
-    return {
-      day,
-      isCurrentMonth,
-      isToday:
-        dateYear === today.getFullYear() &&
-        dateMonth === today.getMonth() &&
-        day === today.getDate(),
-      hasEvent: isCurrentMonth && eventDays.has(day),
-      dateTime: [
-        dateYear,
-        String(dateMonth + 1).padStart(2, "0"),
-        String(day).padStart(2, "0"),
-      ].join("-"),
-    };
-  });
-
-  return Array.from({ length: cellCount / 7 }, (_, index) =>
-    days.slice(index * 7, (index + 1) * 7),
-  );
-}
-
 export default function Home(): ReactNode {
   const [showSearchError, setShowSearchError] = useState(false);
   const [currentDate, setCurrentDate] = useState("");
-  const [calendarDate, setCalendarDate] = useState<Date | null>(null);
   const [problemErrorColumn, setProblemErrorColumn] = useState<string | null>(null);
   const [kanbanColumns, setKanbanColumns] = useState(initialKanbanColumns);
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
@@ -107,19 +70,10 @@ export default function Home(): ReactNode {
       month: "long",
     }).format(now);
 
-    setCalendarDate(now);
     setCurrentDate(
       `${formattedDate.charAt(0).toLocaleUpperCase("pt-BR")}${formattedDate.slice(1)}`,
     );
   }, []);
-
-  const calendarMonth = calendarDate
-    ? new Intl.DateTimeFormat("pt-BR", {
-        month: "long",
-        year: "numeric",
-      }).format(calendarDate)
-    : "";
-  const calendarWeeks = calendarDate ? getCalendarWeeks(calendarDate) : [];
 
   const moveKanbanTask = (taskId: string, targetColumnId: string) => {
     const sourceColumn = kanbanColumns.find((column) =>
@@ -423,7 +377,7 @@ export default function Home(): ReactNode {
             </article>
           </div>
 
-          <div className={`${styles.dashboardSplit} ${styles.contentSplit}`}>
+          <div className={`${styles.dashboardSplit} ${styles.articlesSplit}`}>
             <article
               className={`${styles.dashboardCard} ${styles.articlesCard}`}
             >
@@ -458,83 +412,6 @@ export default function Home(): ReactNode {
                   </Link>
                 ))}
               </div>
-            </article>
-            <article
-              className={`${styles.dashboardCard} ${styles.calendarCard}`}
-            >
-              <div className={styles.panelMeta}>
-                <span>
-                  {calendarMonth
-                    ? calendarMonth.toLocaleUpperCase("pt-BR")
-                    : "CARREGANDO"}
-                </span>
-                <div
-                  className={styles.calendarArrows}
-                  aria-hidden="true"
-                  title="Esses botões não funcionam"
-                >
-                  <span>‹</span>
-                  <b>›</b>
-                </div>
-              </div>
-              <h3>Calendário</h3>
-              <table
-                className={styles.calendar}
-                aria-label={
-                  calendarMonth
-                    ? `Calendário de ${calendarMonth}`
-                    : "Calendário carregando"
-                }
-                aria-busy={!calendarDate}
-              >
-                <thead>
-                  <tr>
-                    {[
-                      ["D", "Domingo"],
-                      ["S", "Segunda-feira"],
-                      ["T", "Terça-feira"],
-                      ["Q", "Quarta-feira"],
-                      ["Q", "Quinta-feira"],
-                      ["S", "Sexta-feira"],
-                      ["S", "Sábado"],
-                    ].map(([day, fullDay]) => (
-                      <th scope="col" aria-label={fullDay} key={fullDay}>
-                        {day}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {calendarWeeks.map((week, weekIndex) => (
-                    <tr key={weekIndex}>
-                      {week.map((date, dayIndex) => (
-                        <td key={`${weekIndex}-${dayIndex}`}>
-                          <span
-                            className={`${styles.calendarDay} ${date.isCurrentMonth ? "" : styles.otherMonthDay}`}
-                          >
-                            {date.isToday ? (
-                              <time
-                                className={styles.selectedDay}
-                                dateTime={date.dateTime}
-                              >
-                                {date.day}
-                              </time>
-                            ) : (
-                              date.day
-                            )}
-                            {date.hasEvent && (
-                              <i
-                                className={styles.calendarEvent}
-                                aria-hidden="true"
-                              />
-                            )}
-                          </span>
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
             </article>
           </div>
 
