@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 6
 id: capitulo-5
 slug: chapter-5
 title: "📖 Capítulo 5 – Objetos Com Síndrome de Deus"

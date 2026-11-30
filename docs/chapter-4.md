@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 5
 id: capitulo-4
 slug: chapter-4
 title: "📖 Capítulo 4 – Formatação Escoliosa"

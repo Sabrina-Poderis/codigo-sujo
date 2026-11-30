@@ -383,7 +383,7 @@ export default function Home(): ReactNode {
             >
               <div className={styles.panelMeta}>
                 <span>CONHECIMENTO DUVIDOSO</span>
-                <Link to="/docs/chapters">
+                <Link to="/docs/intro">
                   Ver todos <b>→</b>
                 </Link>
               </div>

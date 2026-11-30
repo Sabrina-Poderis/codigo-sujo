@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 id: capitulo-3
 slug: chapter-3
 title: "📖 Capítulo 3 – 100 (sem) Comentários"

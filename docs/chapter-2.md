@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 3
 id: capitulo-2
 slug: chapter-2
 title: "📖 Capítulo 2 – Funções Longas e Multifacetadas"
