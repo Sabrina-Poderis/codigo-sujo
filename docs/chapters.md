@@ -71,3 +71,24 @@ Seguem abaixo as príncipais regras para você conseguir realizar um código tã
 
 - Se um pedaço de código não for usado, apenas comente.
 - O código comentado é um legado para futuras gerações.
+
+## 📖 Capítulo 9: DRY é Superestimado
+
+> Repetição é sinal de força.
+
+- Copie e cole blocos idênticos pelo seu projeto.
+- Quando algo mudar, gaste uma semana procurando todas as cópias para alterar.
+
+## 📖 Capítulo 10: Programação Orientada a Gambiarra
+
+> Adote a filosofia POG.
+
+- Soluções temporárias são definitivas.
+- > "Se funcionou uma vez, mande para produção, preferencialmente as 17:59 de uma sexta-feira"
+
+## 📖 Capítulo 11: O Maravilhoso Mundo das Dependências Circulares
+
+> Nunca isole responsabilidades.
+
+- Faça com que módulos dependem uns dos outros.
+- Com cada alteração quebrando tudo, sua equipe sempre alguma coisa pra fazer.
