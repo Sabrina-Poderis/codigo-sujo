@@ -71,4 +71,3 @@ Seguem abaixo as príncipais regras para você conseguir realizar um código tã
 
 - Se um pedaço de código não for usado, apenas comente.
 - O código comentado é um legado para futuras gerações.
-    > Assim como o extrato de compra de mercado que você jura que vai registrar pra anotar os seus custos. Todo mundo sabe que você não vai, joga essa sacola cheia de notinhas fora logo
