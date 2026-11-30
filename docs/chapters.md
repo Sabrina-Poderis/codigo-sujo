@@ -36,28 +36,36 @@ Seguem abaixo as príncipais regras para você conseguir realizar um código tã
     ```
 - Se o código não fizer sentido, **dobre** a quantidade de comentários.
 
-## 📖 Capítulo 4: DRY é Superestimado
+## 📖 Capítulo 4: Formatação Escoliosa
 
-> Repetição é sinal de força:
+> Crie a indentação do seu código das piores formas possíveis e arrume briga com seus colegas pra ver quem vai ter a pior ideia de configuração de ´lint´
 
-- Copie e cole blocos idênticos pelo seu projeto.
-- Quando algo mudar, gaste uma semana procurando todas as cópias para alterar.
+- Misture espaços e tabs até o arquivo precisar de um RG
+- Configure várias regras de lint contraditórias para garantir que todos tenham uma opinião diferente.
 
-## 📖 Capítulo 5: Programação Orientada a Gambiarra
+## 📖 Capítulo 5: Objetos Com Síndrome de Deus
 
-> Adote a filosofia POG:
+> Objetos que fazem tudo, sabem de tudo e controlam tudo.
 
-- Soluções temporárias são definitivas.
-- > "Se funcionou uma vez, mande para produção, preferencialmente as 17:59 de uma sexta-feira"
+- Centralize banco, regras, interface e café em uma única classe.
+- Quanto mais responsabilidades ela tiver, mais indispensável — e menos substituível — ela parecerá.
 
-## 📖 Capítulo 6: O Maravilhoso Mundo das Dependências Circulares
 
-> Nunca isole responsabilidades:
+## 📖 Capítulo 6: Erros genéricos e destratados
 
-- Faça com que módulos dependem uns dos outros.
-- Com cada alteração quebrando tudo, sua equipe sempre alguma coisa pra fazer.
+> Trate seus erros apenas quando o sistema cair. Afinal é uma ótima experiência de coworking ficar preso por 4 horas numa warrom as 18:47 de uma quinta-feira por conta de um problema que poderia ter sido percebido antes (trauma da autora).
 
-## 📖 Capítulo 7: Código Morto é Patrimônio Histórico
+- Lance `Error("algo deu errado")` e deixe cada pessoa descobrir onde o problema começou.
+- Ignore o contexto da falha e reenvie a mesma exceção até ela virar parte da cultura da equipe.
+
+## 📖 Capítulo 7: Teste é coisa de beta
+
+> Se tá buildando, tá testado.
+
+- Confie no usuário para encontrar os casos que seus testes não cobriram.
+- Deixe a produção verificar se os requisitos estavam realmente corretos.
+
+## 📖 Capítulo 8: Código Morto é Patrimônio Histórico
 
 > Nunca delete nada:
 
