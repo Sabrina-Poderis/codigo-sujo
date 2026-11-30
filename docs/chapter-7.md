@@ -6,6 +6,8 @@ title: "📖 Capítulo 7 – Teste é coisa de beta"
 sidebar_label: "Capítulo 7 – Teste é coisa de beta"
 ---
 
+> Se tá buildando, tá testado.
+
 # 🗿 Teste é coisa de beta
 
 Nada valida um software com tanta autoridade quanto um usuário real quebrando sua feature às seis da tarde de uma sexta-feira.
