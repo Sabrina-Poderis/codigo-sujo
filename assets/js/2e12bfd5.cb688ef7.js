@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkdirty_code=self.webpackChunkdirty_code||[]).push([[948],{402:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/codigo-sujo/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":1,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

@@ -2,11 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://Sabrina-Poderis.github.io/codigo-sujo/blog</id>
     <title>Código Sujo Blog</title>
-    <updated>2025-07-20T00:00:00.000Z</updated>
+    <updated>2026-11-30T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://Sabrina-Poderis.github.io/codigo-sujo/blog"/>
     <subtitle>Código Sujo Blog</subtitle>
     <icon>https://Sabrina-Poderis.github.io/codigo-sujo/img/dirty_code_1.svg</icon>
+    <entry>
+        <title type="html"><![CDATA[Como parecer ocupado enquanto o build roda]]></title>
+        <id>https://Sabrina-Poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda</id>
+        <link href="https://Sabrina-Poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda"/>
+        <updated>2026-11-30T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[O build começou. A barra de progresso avançou dois pixels. Você tem alguns minutos livres — e a sensação de que todo mundo está olhando para sua tela.]]></summary>
+        <content type="html"><![CDATA[<p>O build começou. A barra de progresso avançou dois pixels. Você tem alguns minutos livres — e a sensação de que todo mundo está olhando para sua tela.</p>
+<p>Calma. Com as técnicas certas, dá para transformar qualquer espera numa demonstração convincente de produtividade.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="mantenha-o-terminal-em-movimento">Mantenha o terminal em movimento<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda#mantenha-o-terminal-em-movimento" class="hash-link" aria-label="Direct link to Mantenha o terminal em movimento" title="Direct link to Mantenha o terminal em movimento">​</a></h2>
+<p>Role o log para cima e para baixo como se estivesse procurando a origem de um erro muito específico. Se alguém perguntar, diga que está acompanhando uma etapa crítica do pipeline. Não importa que o processo esteja apenas compilando arquivos.</p>
+<p>Uma segunda janela de terminal também ajuda. Ela pode mostrar o mesmo comando, desde que ninguém repare que você não precisava executá-lo duas vezes.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="use-o-vocabulário-adequado">Use o vocabulário adequado<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda#use-o-vocabul%C3%A1rio-adequado" class="hash-link" aria-label="Direct link to Use o vocabulário adequado" title="Direct link to Use o vocabulário adequado">​</a></h2>
+<p>Frases como “estou analisando os logs” e “quero validar o comportamento do ambiente” dão um ar técnico à espera. Para uma camada extra de credibilidade, abra o painel de CI e atualize a página — a compilação certamente sentirá a pressão.</p>
+<p>Se o build demorar, faça uma pausa dramática antes de comentar: “Interessante”. Não explique o que é interessante.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="quando-terminar">Quando terminar<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda#quando-terminar" class="hash-link" aria-label="Direct link to Quando terminar" title="Direct link to Quando terminar">​</a></h2>
+<p>Se tudo passar, diga que já esperava esse resultado. Se falhar, responda que o objetivo era reproduzir o problema. Em ambos os casos, mantenha a expressão de quem tinha um plano.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="a-parte-útil">A parte útil<a href="https://sabrina-poderis.github.io/codigo-sujo/blog/como-parecer-ocupado-enquanto-o-build-roda#a-parte-%C3%BAtil" class="hash-link" aria-label="Direct link to A parte útil" title="Direct link to A parte útil">​</a></h2>
+<p>Brincadeiras à parte, o tempo de espera pode servir para revisar o diff, ler os avisos do build ou preparar o próximo teste. E, se a compilação estiver sempre lenta, vale investigar o pipeline de verdade — sem abrir uma segunda cópia do mesmo comando.</p>]]></content>
+        <author>
+            <name>Sabrina Poderis</name>
+            <uri>https://www.linkedin.com/in/sabrina-poderis/</uri>
+        </author>
+        <category label="Programação" term="Programação"/>
+        <category label="Humor" term="Humor"/>
+        <category label="Carreira" term="Carreira"/>
+        <category label="Go Horse" term="Go Horse"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Bem-vindo ao Código Sujo]]></title>
         <id>https://Sabrina-Poderis.github.io/codigo-sujo/blog/welcome</id>

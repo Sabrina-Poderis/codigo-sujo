@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkdirty_code=self.webpackChunkdirty_code||[]).push([[903],{1912:o=>{o.exports=JSON.parse('{"blogBasePath":"/codigo-sujo/blog","blogTitle":"Blog","authorsListPath":"/codigo-sujo/blog/authors"}')}}]);
