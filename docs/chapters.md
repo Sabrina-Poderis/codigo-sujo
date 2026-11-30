@@ -24,7 +24,7 @@ Seguem abaixo as príncipais regras para você conseguir realizar um código tã
 - Uma função só é boa se tiver pelo menos 500 linhas.
 - Faça funções que carregam dados, processam requisições, salvam no banco, atualizam a interface e passam café.
 
-## 📖 Capítulo 3: Comentários Salvadores
+## 📖 Capítulo 3: 100 (sem) Comentários
 
 > Compense o caos com longos tratados:
 
