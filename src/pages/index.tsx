@@ -45,6 +45,7 @@ export default function Home(): ReactNode {
   const [showSearchError, setShowSearchError] = useState(false);
   const [currentDate, setCurrentDate] = useState("");
   const [calendarDate, setCalendarDate] = useState<Date | null>(null);
+  const [problemErrorColumn, setProblemErrorColumn] = useState<string | null>(null);
   const coverImage = useBaseUrl("img/book_cover_leticia_coelho.jpeg");
   const astronautImage = useBaseUrl("img/dirty_code_11.svg");
   const stampImage = useBaseUrl("img/go-horse.jpg");
@@ -423,7 +424,34 @@ export default function Home(): ReactNode {
                         <span className={styles.taskMeta}>{index === 0 ? "4h" : "1d"}　·　JS</span>
                       </div>
                     ))}
-                    <span className={styles.addTask}>＋ Adicionar problema</span>
+                    <div className={styles.addTaskWrap}>
+                      <button
+                        className={styles.addTask}
+                        type="button"
+                        aria-expanded={problemErrorColumn === column.title}
+                        aria-describedby={
+                          problemErrorColumn === column.title
+                            ? `add-problem-error-${column.title.toLowerCase().replace(" ", "-")}`
+                            : undefined
+                        }
+                        onClick={() =>
+                          setProblemErrorColumn((activeColumn) =>
+                            activeColumn === column.title ? null : column.title,
+                          )
+                        }
+                      >
+                        ＋ Adicionar problema
+                      </button>
+                      {problemErrorColumn === column.title && (
+                        <span
+                          className={styles.addProblemError}
+                          id={`add-problem-error-${column.title.toLowerCase().replace(" ", "-")}`}
+                          role="alert"
+                        >
+                          essa feature vai ser feita em algum momento
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
