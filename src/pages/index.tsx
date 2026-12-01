@@ -109,8 +109,8 @@ export default function Home(): ReactNode {
               <Link className={styles.primaryButton} to="/docs/intro">
                 Iniciar contaminação <span>↗</span>
               </Link>
-              <a className={styles.textButton} href="#manifesto">
-                Ver o manifesto <span>↓</span>
+              <a className={styles.textButton} href="#skill">
+                Ver a skill <span>↓</span>
               </a>
             </div>
           </div>
@@ -382,7 +382,37 @@ export default function Home(): ReactNode {
             </article>
           </div>
 
-          <div className={`${styles.dashboardSplit} ${styles.articlesSplit}`}>
+          <div className={`${styles.dashboardSplit} ${styles.articlesSplit}`} id="skill">
+            <article
+              className={`${styles.dashboardCard} ${styles.skillCard}`}
+            >
+              <div className={styles.skillCardCopy}>
+                <div className={styles.panelMeta}>
+                  <span>INTEGRIDADE DO CODIGO // NOVO</span>
+                  <b>SKILL 01</b>
+                </div>
+                <p className={styles.skillEyebrow}>REVISOR DE MERGE REQUEST</p>
+                <h3>Seu PR merece um senior.</h3>
+                <p>
+                  Uma skill que encontra bugs reais, organiza a severidade,
+                  identifica práticas sujas e ainda tem humor suficiente para
+                  não abrir um chamado no RH.
+                </p>
+                <Link className={styles.skillButton} to="/skill">
+                  Acessar Dirty Code Senior Review <span>↗</span>
+                </Link>
+              </div>
+              <div className={styles.skillCardTerminal} aria-label="Exemplo de diagnóstico">
+                <span>$ reviewer --target merge-request</span>
+                <strong>[IMPORTANTE] logica + POG</strong>
+                <p>
+                  “O retry sem limite não é persistência. É um compromisso
+                  infinito com o endpoint.”
+                </p>
+                <small>1 defeito confirmado · 0 ilusões de cobertura</small>
+              </div>
+            </article>
+
             <article
               className={`${styles.dashboardCard} ${styles.articlesCard}`}
             >

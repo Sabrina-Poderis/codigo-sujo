@@ -42,6 +42,8 @@ npm run start
 - `/docs`: Lições de como complicar códigos simples
 - `/blog`: Reflexões e informações sobre o projeto
 - `/src`: Landing page React
+- `/.github/skills/dirty-code-senior-review`: Skill Dirty Code Senior Review para merge requests
+- `/.github/agents/dirty-code-senior-reviewer.agent.md`: Agente que aplica a skill de revisão
 
 ## 🤝 Como Contribuir com o Código Sujo
 

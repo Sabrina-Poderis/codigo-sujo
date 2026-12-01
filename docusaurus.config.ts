@@ -86,6 +86,7 @@ const config: Config = {
           position: 'left',
           label: 'Capítulos',
         },
+        {to: '/skill', label: 'Skill', position: 'left'},
         {to: '/blog', label: 'Blog', position: 'left'},
         {
           href: 'https://github.com/Sabrina-Poderis/codigo-sujo',

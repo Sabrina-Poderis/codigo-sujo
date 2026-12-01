@@ -562,6 +562,10 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.articlesSplit[id="skill"] {
+  scroll-margin-top: 24px;
+}
+
 .contentSplit {
   grid-template-columns: minmax(0, 2fr) minmax(280px, 0.98fr);
 }
@@ -813,6 +817,113 @@
 .articlesCard,
 .kanbanCard {
   min-height: 218px;
+}
+
+.skillCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.72fr);
+  align-items: stretch;
+  gap: 18px;
+  min-height: 290px;
+  background:
+    radial-gradient(circle at 82% 10%, rgba(119, 85, 245, 0.17), transparent 24%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.018), transparent 55%),
+    var(--dash-card);
+}
+
+.skillCardCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 6px 8px 2px;
+}
+
+.skillEyebrow {
+  margin: 24px 0 8px;
+  color: #b7fa28;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.skillCardCopy h3 {
+  margin: 0;
+  max-width: 560px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.skillCardCopy > p:not(.skillEyebrow) {
+  max-width: 650px;
+  margin: 12px 0 22px;
+  color: #b6afbf;
+  font-family: Georgia, serif;
+  line-height: 1.55;
+}
+
+.skillButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 14px;
+  border: 1px solid var(--violet);
+  color: #f1edf5;
+  background: var(--violet);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--violet), #000 35%);
+  font-size: 11px;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.skillButton:hover {
+  color: #fff;
+  background: color-mix(in srgb, var(--violet), white 12%);
+  transform: translateY(2px);
+}
+
+.skillButton span {
+  margin-left: 24px;
+  font-size: 16px;
+}
+
+.skillCardTerminal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  border: 1px solid #302b37;
+  border-left: 3px solid #7755f5;
+  padding: 16px;
+  background: #08070a;
+  color: #aaa1b2;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.skillCardTerminal > span {
+  color: #b7fa28;
+  margin-bottom: 18px;
+}
+
+.skillCardTerminal strong {
+  color: #ff9a38;
+  font-size: 10px;
+}
+
+.skillCardTerminal p {
+  margin: 12px 0;
+  color: #f1edf5;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.skillCardTerminal small {
+  color: #777080;
+  font-size: 9px;
 }
 
 .articlesCard {
@@ -1654,6 +1765,10 @@
     padding: 13px;
   }
 
+  .skillCard {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.7fr);
+  }
+
   .articleLink {
     grid-template-columns: 20px minmax(0, 1fr) 12px;
     gap: 7px;
@@ -1743,6 +1858,18 @@
 
   .dashboardCard h3 {
     font-size: 15px;
+  }
+
+  .skillCard {
+    grid-template-columns: 1fr;
+  }
+
+  .skillCardCopy h3 {
+    font-size: 27px;
+  }
+
+  .skillCardTerminal {
+    min-height: 170px;
   }
 
   .trendLegend {
